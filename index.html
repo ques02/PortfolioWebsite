@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Product Design &amp; Engineering</title>
+  <meta name="description" content="Default personal product portfolio landing page showcasing shipped web apps, mobile tools, and design systems with interactive case studies.">
+  <meta name="theme-color" content="#F7F4EE">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231F1D1A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F7F4EE' font-family='Georgia, serif' font-size='26' letter-spacing='1'%3EYN%3C/text%3E%3C/svg%3E">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Portfolio — Product Design &amp; Engineering">
+  <meta property="og:description" content="Designing and shipping calm, durable software products across web, mobile, and design systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero-studio.jpg">
+
+  <!-- Typography: Instrument Serif + Plus Jakarta Sans + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Inline script prevents theme flash on initial load -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Subtle paper grain layer for tactile warmth -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Site Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-link" aria-label="Home">
+        <span class="brand-mark" id="brand-monogram" aria-hidden="true">YN</span>
+        <span class="brand-name" id="brand-name">Your Name</span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#work" class="nav-link" id="nav-work">Work</a></li>
+          <li><a href="#approach" class="nav-link" id="nav-approach">Approach</a></li>
+          <li><a href="#about" class="nav-link" id="nav-about">About</a></li>
+          <li><a href="#contact" class="nav-link" id="nav-contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch color theme"
+          title="Toggle light/dark theme"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn-sm btn-ghost header-cta" id="header-cta">Inquire</a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#work" class="mobile-nav-link">Selected Work</a>
+      <a href="#approach" class="mobile-nav-link">Approach</a>
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#contact" class="mobile-nav-link">Contact</a>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <p class="mono-label" id="mobile-location">Based in Bengaluru &middot; Worldwide</p>
+      <p class="mobile-email" id="mobile-email">hello@example.com</p>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow mono-label" id="hero-role">Product Designer &amp; Builder</p>
+          <h1 class="hero-title" id="hero-headline">
+            Designing thoughtful software products that <em>endure.</em>
+          </h1>
+          <p class="hero-lead" id="hero-summary">
+            I partner with founders and engineering teams to turn complex workflows into calm, durable digital products—from early framing to shipped interfaces.
+          </p>
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary" id="hero-primary-cta">
+              Explore selected work
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary" id="hero-secondary-cta">Start a conversation</a>
+          </div>
+
+          <dl class="hero-facts" id="hero-facts">
+            <!-- Populated from js/portfolio-data.js -->
+          </dl>
+        </div>
+
+        <figure class="hero-media reveal reveal-delay">
+          <div class="hero-image-frame">
+            <img
+              src="assets/hero-studio.jpg"
+              alt="Minimalist product studio desk in warm morning sunlight with laptop, notebook, ceramic cup, and terracotta pen"
+              id="hero-image"
+              loading="eager"
+              decoding="async"
+            >
+          </div>
+          <figcaption class="hero-caption">
+            <span class="mono-label" id="hero-availability">Available for Q1 2027 collaborations</span>
+            <span class="mono-label" id="hero-caption-note">Studio Desk &mdash; 08:40</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Selected Work Section -->
+    <section class="section work-section" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-title-group">
+            <p class="mono-label section-index">01 / Portfolio</p>
+            <h2 class="section-title" id="work-heading">Selected Products</h2>
+          </div>
+
+          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <!-- Filter buttons injected by js/app.js -->
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid" role="region" aria-live="polite" aria-label="Filtered projects">
+          <!-- Project cards injected by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Approach / Principles Section -->
+    <section class="section approach-section" id="approach" aria-labelledby="approach-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-title-group">
+            <p class="mono-label section-index">02 / Practice</p>
+            <h2 class="section-title" id="approach-heading">How I build products</h2>
+          </div>
+          <p class="section-aside">
+            Every engagement follows a quiet discipline: sharpen the problem first, prototype in the real medium, and sweat the final ten percent.
+          </p>
+        </div>
+
+        <div class="principles-grid" id="principles-grid">
+          <!-- Populated from js/portfolio-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Experience Section -->
+    <section class="section about-section" id="about" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-narrative reveal">
+          <p class="mono-label section-index">03 / Background</p>
+          <h2 class="section-title" id="about-heading">A generalist shaped by craft and systems.</h2>
+          <div class="about-body" id="about-body">
+            <!-- Populated from js/portfolio-data.js -->
+          </div>
+
+          <div class="capabilities-block">
+            <p class="mono-label">Core Capabilities</p>
+            <ul class="capabilities-list" id="capabilities-list">
+              <!-- Populated from js/portfolio-data.js -->
+            </ul>
+          </div>
+        </div>
+
+        <div class="experience-column reveal reveal-delay">
+          <p class="mono-label section-sublabel">Selected Experience</p>
+          <ol class="timeline" id="experience-timeline">
+            <!-- Populated from js/portfolio-data.js -->
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <p class="mono-label section-index">04 / Contact</p>
+          <h2 class="section-title contact-title" id="contact-heading">Have a product worth building?</h2>
+          <p class="contact-lead" id="contact-lead">
+            I take on a small number of product design, zero-to-one prototyping, and design-system engagements each year. Tell me a bit about what you are making.
+          </p>
+
+          <div class="email-copy-row">
+            <a href="mailto:hello@example.com" class="contact-email" id="contact-email-link">hello@example.com</a>
+            <button type="button" class="btn btn-sm btn-secondary copy-btn" id="copy-email-btn" aria-label="Copy email address">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              <span id="copy-email-label">Copy</span>
+            </button>
+          </div>
+
+          <ul class="social-links" id="social-links" aria-label="Social links">
+            <!-- Populated from js/portfolio-data.js -->
+          </ul>
+        </div>
+
+        <div class="contact-form-wrap reveal reveal-delay">
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="contact-name" class="field-label">Name</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  class="field-input"
+                  placeholder="Jordan Ellis"
+                  autocomplete="name"
+                  required
+                >
+                <span class="field-error" id="error-name" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="contact-email" class="field-label">Email</label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  class="field-input"
+                  placeholder="jordan@studio.com"
+                  autocomplete="email"
+                  required
+                >
+                <span class="field-error" id="error-email" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contact-topic" class="field-label">Engagement type</label>
+              <select id="contact-topic" name="topic" class="field-input field-select">
+                <option value="product-design">End-to-end product design</option>
+                <option value="prototype">Zero-to-one MVP &amp; prototype</option>
+                <option value="design-system">Design system &amp; UI architecture</option>
+                <option value="advisory">Product advisory or role</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="contact-message" class="field-label">Project brief</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                class="field-input field-textarea"
+                placeholder="Share a quick outline, timeline, or link to what you're building..."
+                required
+              ></textarea>
+              <span class="field-error" id="error-message" role="alert"></span>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary" id="contact-submit">
+                Send message
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+              <p class="form-note">Demo form &mdash; connect Formspree, Resend, or your API in <code>js/app.js</code>.</p>
+            </div>
+
+            <div class="form-success" id="form-success" role="status" hidden>
+              <p class="form-success-title">Message drafted successfully.</p>
+              <p class="form-success-text" id="form-success-text">
+                Thank you for reaching out. In production, this submits straight to your inbox.
+              </p>
+              <button type="button" class="btn btn-sm btn-secondary" id="form-reset-btn">Send another note</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" id="footer-copy">&copy; 2026 Your Name. All rights reserved.</p>
+      <p class="mono-label footer-meta">
+        Editable default template &middot; <a href="#top" class="back-to-top" id="back-to-top">Back to top &uarr;</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal / Drawer -->
+  <div class="case-modal" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true" hidden>
+    <div class="case-modal-backdrop" id="modal-backdrop"></div>
+    <article class="case-modal-panel" id="modal-panel" tabindex="-1">
+      <header class="modal-header">
+        <div class="modal-header-meta">
+          <span class="mono-label" id="modal-category"></span>
+          <span class="meta-dot" aria-hidden="true">&middot;</span>
+          <span class="mono-label" id="modal-year"></span>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close case study">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="modal-body" id="modal-body">
+        <div class="modal-hero">
+          <h2 class="modal-title" id="modal-title"></h2>
+          <p class="modal-subtitle" id="modal-subtitle"></p>
+        </div>
+
+        <figure class="modal-figure">
+          <img src="" alt="" id="modal-image">
+        </figure>
+
+        <dl class="modal-facts" id="modal-facts"></dl>
+
+        <div class="modal-narrative">
+          <section class="modal-block">
+            <h3 class="mono-label modal-block-title">The Challenge</h3>
+            <p id="modal-challenge"></p>
+          </section>
+
+          <section class="modal-block">
+            <h3 class="mono-label modal-block-title">Approach &amp; Key Decisions</h3>
+            <ul class="modal-list" id="modal-decisions"></ul>
+          </section>
+
+          <section class="modal-block">
+            <h3 class="mono-label modal-block-title">Outcome</h3>
+            <ul class="modal-outcomes" id="modal-outcomes"></ul>
+          </section>
+
+          <section class="modal-block">
+            <h3 class="mono-label modal-block-title">Stack &amp; Deliverables</h3>
+            <div class="modal-tags" id="modal-tags"></div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-sm btn-ghost modal-nav-btn" id="modal-prev">
+          &larr; <span id="modal-prev-title">Previous</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-ghost modal-nav-btn" id="modal-next">
+          <span id="modal-next-title">Next</span> &rarr;
+        </button>
+      </footer>
+    </article>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <script src="js/portfolio-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
